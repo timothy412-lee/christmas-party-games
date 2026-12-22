@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Pass the Verse 传经文</title>
+        <link rel="stylesheet" href="../shared/app.css" />
+        <link rel="stylesheet" href="app.css" />
+    </head>
+    <body>
+        <header class="top">
+            <a class="back" href="../">← Games</a>
+            <h1>📖 Pass the Verse</h1>
+            <p>传经文 · 主持人专用 Host only</p>
+        </header>
+        <main>
+            <section id="gate" class="panel center">
+                <h2>Host login 主持人登录</h2>
+                <form id="gateForm" class="gateform">
+                    <input
+                        id="pw"
+                        type="password"
+                        placeholder="Password 密码"
+                        autocomplete="off"
+                        required
+                    />
+                    <button class="btn big" type="submit">Enter 进入</button>
+                </form>
+                <p id="gateErr" class="err" hidden></p>
+            </section>
+
+            <section id="game" hidden>
+                <div class="cardface" id="card">
+                    <div class="ref" id="ref"></div>
+                    <div class="en" id="en"></div>
+                    <div class="zh" id="zh"></div>
+                </div>
+                <div class="actions">
+                    <button class="btn big" id="next">Next verse 下一节</button>
+                </div>
+                <p class="muted center">
+                    Shown <b id="count">0</b> · Left in deck 剩余 <b id="left">0</b> ·
+                    <a href="#" id="lock">Lock 锁定</a>
+                </p>
+            </section>
+        </main>
+        <script src="verses.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>
