@@ -1,7 +1,5 @@
 (() => {
-    // Everyone plays at once on their own phone. Change the round length here (seconds).
-    // 所有人同时用各自手机玩。在此修改每轮时长（秒）。
-    const DEFAULT_SECONDS = 300;
+    // Everyone plays at once on their own phone. Change the round length here (seconds).    const DEFAULT_SECONDS = 300;
 
     const $ = (id) => document.getElementById(id);
     const sections = ["setup", "count", "play", "result"];
@@ -28,14 +26,34 @@
         $("en").textContent = cur[0];
         $("zh").textContent = cur[1];
     };
+    // Beeps via Web Audio (no sound files). The context is created on the Start tap,
+    // since mobile browsers only allow audio after a user gesture.    let audio = null;
+    const beep = (freq, dur, delay = 0) => {
+        if (!audio) return;
+        const t = audio.currentTime + delay;
+        const o = audio.createOscillator();
+        const g = audio.createGain();
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.4, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g).connect(audio.destination);
+        o.start(t);
+        o.stop(t + dur + 0.05);
+    };
     function tick() {
         $("time").textContent = fmt(left);
         $("time").parentElement.classList.toggle("low", left <= 30);
         if (left <= 0) return finish();
+        if (left <= 3) beep(660, 0.12);
         left--;
     }
     function finish() {
         clearInterval(timer);
+        beep(880, 0.25);
+        beep(880, 0.25, 0.35);
+        beep(1100, 0.6, 0.7);
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 400]);
         if (cur) skipped.push(cur);
         cur = null;
         $("rscore").textContent = got.length;
@@ -52,6 +70,11 @@
     }
 
     $("start").onclick = () => {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+            audio = audio || new AC();
+            if (audio.state === "suspended") audio.resume();
+        }
         deck = shuffle(window.CHARACTERS);
         got = [];
         skipped = [];

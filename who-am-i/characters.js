@@ -1,5 +1,5 @@
 // [English, Chinese]
-// Edit freely. 可自由增删修改。
+// Edit freely.
 window.CHARACTERS = [
     ["Mary, mother of Jesus", "马利亚（耶稣的母亲）"],
     ["Joseph, husband of Mary", "约瑟（马利亚的丈夫）"],

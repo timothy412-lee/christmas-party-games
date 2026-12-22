@@ -1,9 +1,8 @@
 // Edit this list to customise the bingo. Each card uses 24 random tiles + a FREE centre.
-// 修改此列表即可自定义宾果格子。每张卡随机抽取 24 格，中间为免费格。
 window.BINGO_TILES = [
     ["Traveled at least once this year", "今年至少旅行过一次"],
     ["Has a pet", "养宠物"],
-    ["Speaks three or more languages", "会说三种或以上语言"],
+    ["Speaks a foreign language", "会说一门外语"],
     ["Was born in December", "十二月出生"],
     ["Has finished Christmas shopping", "已经买完圣诞礼物"],
     ["Is wearing red or green", "穿着红色或绿色的衣服"],
@@ -13,7 +12,7 @@ window.BINGO_TILES = [
     ["Has never seen snow", "从未见过雪"],
     ["Can play a musical instrument", "会演奏乐器"],
     ["Has a twin or knows a twin", "有双胞胎兄弟姐妹或认识双胞胎"],
-    ["Still believes in Santa", "还相信圣诞老人"],
+    ["Has a favourite Christmas song", "有最爱的圣诞歌曲"],
     ["Has read a book this month", "这个月读过一本书"],
     ["Cooked a meal for others this year", "今年为别人做过一顿饭"],
     ["Is a morning person", "是早起的人"],
@@ -21,9 +20,9 @@ window.BINGO_TILES = [
     ["Loves spicy food", "爱吃辣"],
     ["Watched a Christmas movie this season", "这个圣诞季看过圣诞电影"],
     ["Has a Christmas tree up at home", "家里已经装好圣诞树"],
-    ["Has been on the team 3+ years", "在团队工作三年以上"],
+    ["Serves in church", "在教会服事"],
     ["Moved homes this year", "今年搬过家"],
-    ["Can ski or snowboard", "会滑雪或单板滑雪"],
+    ["Had an answered prayer this year", "今年有祷告蒙应允"],
     ["Has a hidden talent", "有隐藏的才艺"],
     ["Has met a celebrity", "见过名人"],
     ["Sings in the shower", "洗澡时会唱歌"],

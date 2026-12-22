@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap");
+
 :root {
     --red: #c62839;
     --red-dark: #8f1627;
@@ -16,7 +18,9 @@ body {
     margin: 0;
     min-height: 100vh;
     color: var(--ink);
-    font-family: "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    font-family:
+        "Fredoka", "Noto Sans SC", "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei",
+        system-ui, sans-serif;
     background:
         radial-gradient(circle at 10% 0%, #fff 0 2px, transparent 3px) 0 0/60px 60px,
         linear-gradient(180deg, #0f4c33 0, #17613f 220px, var(--cream) 220px);
