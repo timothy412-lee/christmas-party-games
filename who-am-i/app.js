@@ -1,5 +1,6 @@
 (() => {
-    // Everyone plays at once on their own phone. Change the round length here (seconds).    const DEFAULT_SECONDS = 300;
+    // Everyone plays at once on their own phone. Change the round length here (seconds).
+    const DEFAULT_SECONDS = 300;
 
     const $ = (id) => document.getElementById(id);
     const sections = ["setup", "count", "play", "result"];
@@ -27,7 +28,8 @@
         $("zh").textContent = cur[1];
     };
     // Beeps via Web Audio (no sound files). The context is created on the Start tap,
-    // since mobile browsers only allow audio after a user gesture.    let audio = null;
+    // since mobile browsers only allow audio after a user gesture.
+    let audio = null;
     const beep = (freq, dur, delay = 0) => {
         if (!audio) return;
         const t = audio.currentTime + delay;
