@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Bible Character Charades 圣经人物猜猜我是谁</title>
+        <link rel="stylesheet" href="../shared/style.css" />
+        <link rel="stylesheet" href="app.css" />
+    </head>
+    <body>
+        <header class="top">
+            <a class="back" href="../">← Games</a>
+            <h1>🎭 Who Am I? Bible Characters</h1>
+            <p>圣经人物 · 我是谁？</p>
+        </header>
+        <main>
+            <section id="setup" class="panel">
+                <h2>How to play 玩法</h2>
+                <ol class="steps">
+                    <li>
+                        Everyone plays at the same time, each on their own phone.<br />大家同时玩，每人用自己的手机。
+                    </li>
+                    <li>
+                        Hold your phone on your forehead, <b>screen facing others</b>. Don't
+                        look!<br />把手机贴在额头，<b>屏幕朝外</b>，自己不要看！
+                    </li>
+                    <li>
+                        Walk around and ask people yes/no questions to guess your character, e.g.
+                        "Am I a man?"<br />四处走动，向别人提“是/不是”问题来猜你是谁，例如“我是男的吗？”
+                    </li>
+                    <li>
+                        When you guess right, someone taps <b>Guessed!</b> to give you a new
+                        character. Stuck? Tap <b>Pass</b>.<br />猜对后，请别人点
+                        <b>猜对了</b> 换新人物；猜不出可点 <b>换一个</b>。
+                    </li>
+                </ol>
+                <button class="btn big" id="start">Start 开始</button>
+            </section>
+
+            <section id="count" class="panel center" hidden>
+                <p class="muted">Put the phone on your forehead! 把手机贴在额头！</p>
+                <div class="bigscore" id="countNum">3</div>
+            </section>
+
+            <section id="play" hidden>
+                <div class="timer"><span id="time"></span></div>
+                <div class="cardface">
+                    <div class="en" id="en"></div>
+                    <div class="zh" id="zh"></div>
+                </div>
+                <div class="actions">
+                    <button class="btn skip" id="skip">Pass 换一个</button>
+                    <button class="btn ok" id="ok">Guessed! 猜对了</button>
+                </div>
+                <p class="muted center">
+                    Others tap the buttons. 由其他人点按钮。 Score 得分: <b id="score">0</b>
+                </p>
+            </section>
+
+            <section id="result" class="panel center" hidden>
+                <h2>Time's up! 时间到！</h2>
+                <p class="bigscore"><span id="rscore">0</span> 🎉</p>
+                <div id="rlist" class="rlist"></div>
+                <button class="btn big" id="again">Play again 再玩一次</button>
+            </section>
+        </main>
+        <script src="characters.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Christmas Party Games 圣诞派对游戏</title>
+        <link rel="stylesheet" href="shared/style.css" />
+        <style>
+            .games {
+                display: grid;
+                gap: 14px;
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+            .card {
+                display: block;
+                text-decoration: none;
+                color: inherit;
+                background: #fff;
+                border-radius: var(--radius);
+                padding: 20px;
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+                transition: transform 0.15s;
+            }
+            .card:hover {
+                transform: translateY(-3px);
+            }
+            .card .emoji {
+                font-size: 2.4rem;
+            }
+            .card h2 {
+                margin: 8px 0 2px;
+            }
+            .card p {
+                margin: 0;
+                color: var(--muted);
+                font-size: 0.92rem;
+            }
+            .card.soon {
+                opacity: 0.55;
+                pointer-events: none;
+            }
+        </style>
+    </head>
+    <body>
+        <header class="top">
+            <h1>🎄 Christmas Party Games</h1>
+            <p>圣诞派对游戏</p>
+        </header>
+        <main>
+            <div class="games">
+                <a class="card" href="bingo/"
+                    ><div class="emoji">🎯</div>
+                    <h2>People Bingo</h2>
+                    <p>Find someone who matches each tile. 找到符合条件的人并写下名字。</p></a
+                >
+                <a class="card" href="who-am-i/"
+                    ><div class="emoji">🎭</div>
+                    <h2>Who Am I? 我是谁？</h2>
+                    <p>
+                        Everyone guesses their own Bible character at once by asking yes/no
+                        questions. 所有人同时提问猜自己是谁。
+                    </p></a
+                >
+                <div class="card soon">
+                    <div class="emoji">🎁</div>
+                    <h2>More coming…</h2>
+                    <p>下一个游戏即将推出</p>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>

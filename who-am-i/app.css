@@ -1,0 +1,148 @@
+.panel {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.panel h2 {
+    margin: 0;
+}
+.panel label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+select {
+    font: inherit;
+    padding: 8px;
+    border-radius: 8px;
+    border: 2px solid #ddd;
+    background: #fff;
+}
+.center {
+    text-align: center;
+    align-items: center;
+}
+.muted {
+    color: var(--muted);
+}
+.btn.big {
+    font-size: 1.2rem;
+    padding: 14px 28px;
+}
+section[hidden] {
+    display: none;
+}
+.timer {
+    text-align: center;
+    color: #fff;
+    font-size: 3.2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+.timer.low {
+    color: var(--gold);
+    animation: pulse 1s infinite;
+}
+@keyframes pulse {
+    50% {
+        transform: scale(1.1);
+    }
+}
+.cardface {
+    background: #fff;
+    border: 4px solid var(--gold);
+    border-radius: 20px;
+    min-height: 42vh;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.cardface .en {
+    font-size: clamp(1.8rem, 8vw, 3rem);
+    font-weight: 800;
+    color: var(--red);
+}
+.cardface .zh {
+    font-size: clamp(1.4rem, 6vw, 2.2rem);
+    margin-top: 12px;
+    color: var(--green);
+}
+.actions {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0;
+}
+.actions .btn {
+    flex: 1;
+    font-size: 1.2rem;
+    padding: 16px;
+}
+.btn.ok {
+    background: var(--green);
+    box-shadow: 0 2px 0 #0d3d28;
+}
+.btn.skip {
+    background: #8a7d76;
+    box-shadow: 0 2px 0 #5d534e;
+}
+.bigscore {
+    font-size: 3rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--green);
+}
+.rlist {
+    text-align: left;
+    width: 100%;
+    font-size: 0.95rem;
+}
+.rlist div {
+    padding: 3px 0;
+    border-bottom: 1px solid #eee;
+}
+.rlist .ok::before {
+    content: "✅ ";
+}
+.rlist .sk::before {
+    content: "⏭ ";
+}
+#scoreboard {
+    font-weight: 600;
+}
+#scoreboard div {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.panel label.stack {
+    flex-direction: column;
+    align-items: stretch;
+}
+#players {
+    font: inherit;
+    padding: 8px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+}
+.steps {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.steps li {
+    line-height: 1.35;
+}

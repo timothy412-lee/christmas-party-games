@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>People Bingo 宾果</title>
+        <link rel="stylesheet" href="../shared/style.css" />
+        <link rel="stylesheet" href="app.css" />
+    </head>
+    <body>
+        <header class="top">
+            <a class="back" href="../">← Games</a>
+            <h1>🎯 People Bingo</h1>
+            <p>
+                Find a different person for each tile and write their name.<br />每格找一个不同的人，写下他/她的名字。
+            </p>
+        </header>
+        <main>
+            <div class="bar">
+                <span id="progress"></span>
+                <span><button class="btn ghost" id="newCard">New card 换一张</button></span>
+            </div>
+            <div id="board" class="board"></div>
+            <p class="hint">
+                Tap a tile to enter a name. Each person can only be used once.<br />点击格子填写姓名，每人只能用一次。
+            </p>
+        </main>
+
+        <dialog id="dlg">
+            <form method="dialog" id="form">
+                <p id="dlgText" class="dlg-text"></p>
+                <input id="nameInput" maxlength="24" placeholder="Name 姓名" autocomplete="off" />
+                <p id="err" class="err"></p>
+                <div class="row">
+                    <button type="button" class="btn ghost" id="clearBtn">Clear 清除</button>
+                    <button type="button" class="btn ghost" id="cancelBtn">Cancel 取消</button>
+                    <button class="btn" id="saveBtn">Save 保存</button>
+                </div>
+            </form>
+        </dialog>
+        <div id="win" class="win" hidden>
+            <div>
+                <h2>🎉 BINGO! 🎉</h2>
+                <p>宾果！</p>
+                <button class="btn" id="winClose">Keep playing 继续</button>
+            </div>
+        </div>
+
+        <script src="tiles.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>
