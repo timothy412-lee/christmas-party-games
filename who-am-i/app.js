@@ -15,6 +15,20 @@
     };
     const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
+    // Edit characters.json to change the characters: [English, Chinese].
+    let CHARACTERS = [];
+    $("start").disabled = true;
+    fetch("characters.json")
+        .then((r) => r.json())
+        .then((data) => {
+            CHARACTERS = data;
+            $("start").disabled = false;
+        })
+        .catch(() => {
+            $("start").textContent =
+                "Could not load characters.json. Serve over http. 无法加载数据";
+        });
+
     let deck = [],
         cur = null,
         got = [],
@@ -77,7 +91,7 @@
             audio = audio || new AC();
             if (audio.state === "suspended") audio.resume();
         }
-        deck = shuffle(window.CHARACTERS);
+        deck = shuffle(CHARACTERS);
         got = [];
         skipped = [];
         left = DEFAULT_SECONDS;
@@ -96,7 +110,7 @@
         }, 1000);
     };
     const advance = () => {
-        if (!deck.length) deck = shuffle(window.CHARACTERS);
+        if (!deck.length) deck = shuffle(CHARACTERS);
         nextCard();
     };
     $("ok").onclick = () => {

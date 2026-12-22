@@ -20,6 +20,12 @@
         return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
     };
 
+    // Edit verses.json to change the verses: [reference, English, Chinese].
+    let VERSES = [];
+    const loaded = fetch("verses.json")
+        .then((r) => r.json())
+        .then((data) => (VERSES = data));
+
     let deck = [],
         shown = 0,
         last = null;
@@ -27,7 +33,7 @@
     const next = () => {
         // Whole deck is used before any verse repeats.
         if (!deck.length) {
-            deck = shuffle(window.VERSES);
+            deck = shuffle(VERSES);
             // Avoid the same verse twice in a row across a reshuffle.
             if (last && deck.length > 1 && deck[deck.length - 1] === last) deck.unshift(deck.pop());
         }
@@ -40,7 +46,15 @@
         $("left").textContent = deck.length;
     };
 
-    const unlock = () => {
+    const unlock = async () => {
+        try {
+            await loaded;
+        } catch {
+            $("gateErr").textContent =
+                "Could not load verses.json. Serve over http. 无法加载 verses.json";
+            $("gateErr").hidden = false;
+            return;
+        }
         $("gate").hidden = true;
         $("game").hidden = false;
         deck = [];
@@ -50,7 +64,7 @@
         $("en").textContent = "Tap “Next verse” to begin";
         $("zh").textContent = "点“下一节”开始";
         $("count").textContent = 0;
-        $("left").textContent = window.VERSES.length;
+        $("left").textContent = VERSES.length;
     };
     const lock = () => {
         sessionStorage.removeItem(KEY);

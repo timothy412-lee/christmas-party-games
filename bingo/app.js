@@ -17,8 +17,11 @@
         return a;
     };
 
+    // Edit tiles.json to customise the bingo. Each card uses 24 random tiles + a FREE centre.
+    let TILES = [];
+
     function newState() {
-        const picked = shuffle(window.BINGO_TILES)
+        const picked = shuffle(TILES)
             .slice(0, 24)
             .map(([en, zh]) => ({ en, zh, name: "" }));
         picked.splice(CENTER, 0, { en: "FREE", zh: "免费格", name: "", free: true });
@@ -30,7 +33,6 @@
     } catch {
         state = null;
     }
-    if (!state || !Array.isArray(state.tiles) || state.tiles.length !== 25) state = newState();
     const save = () => localStorage.setItem(KEY, JSON.stringify(state));
 
     const filled = (t) => t.free || !!t.name;
@@ -145,5 +147,16 @@
             render();
         }
     });
-    render();
+    fetch("tiles.json")
+        .then((r) => r.json())
+        .then((data) => {
+            TILES = data;
+            if (!state || !Array.isArray(state.tiles) || state.tiles.length !== 25)
+                state = newState();
+            render();
+        })
+        .catch(() => {
+            board.textContent =
+                "Could not load tiles.json. Serve this folder over http. 无法加载 tiles.json，请通过 http 打开。";
+        });
 })();
