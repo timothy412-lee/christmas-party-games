@@ -4,9 +4,9 @@ const CORE = [
     "index.html",
     "manifest.webmanifest",
     "shared/app.css",
-    "icons/icon-192.png",
-    "icons/icon-512.png",
-    "icons/apple-touch-icon.png",
+    "shared/icons/icon-192.png",
+    "shared/icons/icon-512.png",
+    "shared/icons/apple-touch-icon.png",
     "bingo/",
     "bingo/app.css",
     "bingo/app.js",
@@ -37,13 +37,17 @@ self.addEventListener("activate", (e) => {
 // Stale-while-revalidate: instant/offline loads, refreshed in the background.
 self.addEventListener("fetch", (e) => {
     const req = e.request;
-    if (req.method !== "GET") return;
+    if (req.method !== "GET") {
+        return;
+    }
     e.respondWith(
         caches.open(CACHE).then(async (cache) => {
             const cached = await cache.match(req, { ignoreSearch: true });
             const network = fetch(req)
                 .then((res) => {
-                    if (res.ok && (res.type === "basic" || res.type === "cors")) cache.put(req, res.clone());
+                    if (res.ok && (res.type === "basic" || res.type === "cors")) {
+                        cache.put(req, res.clone());
+                    }
                     return res;
                 })
                 .catch(() => cached);
