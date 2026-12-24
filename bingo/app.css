@@ -11,8 +11,6 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0;
     overflow: hidden;
-    background: #d8c3a0;
-    border: 1px solid #d8c3a0;
     border-radius: var(--radius);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
@@ -36,16 +34,16 @@
 }
 /* Corner tiles follow the board's rounded corners, so their borders aren't cut off. */
 .tile:nth-child(1) {
-    border-top-left-radius: calc(var(--radius) - 1px);
+    border-top-left-radius: var(--radius);
 }
 .tile:nth-child(5) {
-    border-top-right-radius: calc(var(--radius) - 1px);
+    border-top-right-radius: var(--radius);
 }
 .tile:nth-child(21) {
-    border-bottom-left-radius: calc(var(--radius) - 1px);
+    border-bottom-left-radius: var(--radius);
 }
 .tile:nth-child(25) {
-    border-bottom-right-radius: calc(var(--radius) - 1px);
+    border-bottom-right-radius: var(--radius);
 }
 .tile:focus-visible {
     outline: 3px solid var(--green);
@@ -100,8 +98,18 @@
     background: #ffe0e3;
     border-color: var(--red);
 }
+/* Pulse only the text: scaling a whole tile would pull its border away from its neighbours. */
+.tile.line .en,
+.tile.line .zh {
+    animation: pulse 1.2s infinite;
+}
 .tile.line .who {
     background: var(--red);
+}
+@keyframes pulse {
+    50% {
+        transform: scale(0.9);
+    }
 }
 @media (max-width: 500px) {
     main {
