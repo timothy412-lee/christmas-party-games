@@ -34,7 +34,27 @@
         got = [],
         skipped = [],
         left = 0,
-        timer = null;
+        timer = null,
+        endAt = 0,
+        wakeLock = null,
+        playing = false;
+
+    // Keep the screen on during a round (phones sit on foreheads without being touched).
+    const keepAwake = async () => {
+        try {
+            wakeLock = await navigator.wakeLock?.request("screen");
+        } catch {
+            // Not supported or refused (e.g. low power mode): the round still works.
+        }
+    };
+    const allowSleep = () => {
+        wakeLock?.release().catch(() => {});
+        wakeLock = null;
+    };
+    // The lock is dropped whenever the page is hidden, so take it again on return.
+    document.addEventListener("visibilitychange", () => {
+        if (playing && document.visibilityState === "visible") keepAwake();
+    });
 
     const nextCard = () => {
         cur = deck.pop();
@@ -58,14 +78,18 @@
         o.stop(t + dur + 0.05);
     };
     function tick() {
+        const now = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+        if (now === left) return;
+        left = now;
         $("time").textContent = fmt(left);
         $("time").parentElement.classList.toggle("low", left <= 30);
         if (left <= 0) return finish();
         if (left <= 3) beep(660, 0.12);
-        left--;
     }
     function finish() {
         clearInterval(timer);
+        playing = false;
+        allowSleep();
         beep(880, 0.25);
         beep(880, 0.25, 0.35);
         beep(1100, 0.6, 0.7);
@@ -94,7 +118,9 @@
         deck = shuffle(CHARACTERS);
         got = [];
         skipped = [];
-        left = DEFAULT_SECONDS;
+        left = null;
+        playing = true;
+        keepAwake();
         $("score").textContent = 0;
         let n = 3;
         $("countNum").textContent = n;
@@ -105,8 +131,9 @@
             clearInterval(c);
             nextCard();
             show("play");
+            endAt = Date.now() + DEFAULT_SECONDS * 1000;
             tick();
-            timer = setInterval(tick, 1000);
+            timer = setInterval(tick, 250);
         }, 1000);
     };
     const advance = () => {

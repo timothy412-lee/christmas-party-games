@@ -1,4 +1,4 @@
-const CACHE = "party-games-v1";
+const CACHE = "party-games-v2";
 const CORE = [
     "./",
     "index.html",
@@ -22,7 +22,7 @@ const CORE = [
 ];
 
 self.addEventListener("install", (e) => {
-    e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+    e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((url) => new Request(url, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
