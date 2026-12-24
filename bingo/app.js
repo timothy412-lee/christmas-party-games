@@ -48,6 +48,21 @@
     })();
     const winningLines = () => LINES.filter((l) => l.every((i) => filled(state.tiles[i])));
 
+    // Zero-width spaces between Chinese words, so lines never break mid-word.
+    const segmenter = window.Intl?.Segmenter && new Intl.Segmenter("zh", { granularity: "word" });
+    function breakable(text) {
+        if (!segmenter) {
+            return text;
+        }
+        let out = "",
+            prevWord = false;
+        for (const { segment, isWordLike } of segmenter.segment(text)) {
+            out += (prevWord && isWordLike ? "\u200b" : "") + segment;
+            prevWord = isWordLike;
+        }
+        return out;
+    }
+
     function render() {
         const lines = winningLines(),
             inLine = new Set(lines.flat());
@@ -64,7 +79,7 @@
             en.textContent = t.en;
             const zh = document.createElement("div");
             zh.className = "zh";
-            zh.textContent = t.zh;
+            zh.textContent = breakable(t.zh);
             b.append(en, zh);
             if (t.name) {
                 const w = document.createElement("div");

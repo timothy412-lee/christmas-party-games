@@ -42,6 +42,8 @@
     margin-top: 4px;
     line-height: 1.2;
     text-wrap: balance;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
 }
 .tile .who {
     position: absolute;
@@ -90,9 +92,30 @@
     main {
         padding: 0 6px;
     }
+    .board {
+        grid-auto-rows: 1fr;
+    }
     .tile {
+        min-height: 88px;
         border-width: 1px;
         border-radius: 10px;
+        padding: 5px 3px;
+    }
+    .tile .en {
+        font-size: clamp(0.6rem, 2.95vw, 0.85rem);
+        line-height: 1.12;
+    }
+    .tile .zh {
+        font-size: clamp(0.56rem, 2.6vw, 0.75rem);
+        margin-top: 3px;
+        color: var(--muted);
+    }
+    .tile .who {
+        font-size: clamp(0.65rem, 2.9vw, 0.8rem);
+        line-height: 1.2;
+    }
+    .tile.done {
+        padding-bottom: 21px;
     }
 }
 .hint {
