@@ -34,6 +34,19 @@
     cursor: pointer;
     overflow: hidden;
 }
+/* Corner tiles follow the board's rounded corners, so their borders aren't cut off. */
+.tile:nth-child(1) {
+    border-top-left-radius: calc(var(--radius) - 1px);
+}
+.tile:nth-child(5) {
+    border-top-right-radius: calc(var(--radius) - 1px);
+}
+.tile:nth-child(21) {
+    border-bottom-left-radius: calc(var(--radius) - 1px);
+}
+.tile:nth-child(25) {
+    border-bottom-right-radius: calc(var(--radius) - 1px);
+}
 .tile:focus-visible {
     outline: 3px solid var(--green);
     outline-offset: -3px;
@@ -86,15 +99,9 @@
 .tile.line {
     background: #ffe0e3;
     border-color: var(--red);
-    animation: pulse 1.2s infinite;
 }
 .tile.line .who {
     background: var(--red);
-}
-@keyframes pulse {
-    50% {
-        transform: scale(0.96);
-    }
 }
 @media (max-width: 500px) {
     main {
