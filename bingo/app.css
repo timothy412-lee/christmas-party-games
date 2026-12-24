@@ -9,15 +9,20 @@
 .board {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 4px;
+    gap: 0;
+    overflow: hidden;
+    background: #d8c3a0;
+    border: 1px solid #d8c3a0;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 .tile {
     position: relative;
     min-width: 0;
     min-height: clamp(92px, 25vw, 140px);
     background: #fff;
-    border: 2px solid #e9dcc8;
-    border-radius: var(--radius);
+    border: 1px solid #d8c3a0;
+    border-radius: 0;
     padding: 4px 2px;
     display: flex;
     flex-direction: column;
@@ -28,7 +33,10 @@
     color: var(--ink);
     cursor: pointer;
     overflow: hidden;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+.tile:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: -3px;
 }
 .tile .en {
     font-size: clamp(0.625rem, 3.2vw, 1.05rem);
@@ -97,8 +105,6 @@
     }
     .tile {
         min-height: 88px;
-        border-width: 1px;
-        border-radius: 10px;
         padding: 5px 3px;
     }
     .tile .en {
